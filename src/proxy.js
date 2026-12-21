@@ -1,6 +1,6 @@
 import { NextResponse as response } from "next/server";
 
-export function middleware(request) {
+export function proxy(request) {
   const path = request.nextUrl.pathname;
 
   //   Public paths, which are accessible to everyone, before logged in
