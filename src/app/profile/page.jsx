@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -11,18 +12,44 @@ export default function ProfilePage() {
 
   const logout = async () => {
     try {
-      //   Handling of Logout response
-
-      toast.success("Logout successful");
-      router.push("/login");
+      const response = await axios.get("/api/users/logout");
+      if (response.data.success) {
+        toast.success("Logout successful");
+        router.push("/login");
+      }
     } catch (error) {
       console.log(error.message);
       toast.error(error.message);
     }
   };
 
-  const getUserDetails = async () => {
+  useEffect(() => {
+    const initData = async () => {
+      try {
+        const response = await axios.get("/api/users/me");
+
+        let data;
+        if (response.data.success) {
+          data = response.data.data;
+          setData(data);
+        } else if (!response.data.success) {
+          throw new Error(response.data.message);
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    initData();
+  }, []);
+
+  const getUserDetails = () => {
     // Handling of getting user info response
+    if (data?._id) {
+      alert("Redirecting you to user details...");
+      router.push(`/profile/${data._id}`);
+    }
+    return;
   };
 
   return (
@@ -46,10 +73,10 @@ export default function ProfilePage() {
               "Nothing"
             ) : (
               <Link
-                href={`/profile/${data}`}
+                href={`/profile/${data._id}`}
                 className="text-blue-600 hover:underline"
               >
-                {data}
+                {data._id}
               </Link>
             )}
           </h2>

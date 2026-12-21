@@ -1,10 +1,10 @@
-import { connect } from "@/dbConfig/dbConfig";
+import { connectMongo } from "@/dbConfig/dbConfig";
 import User from "@/models/userModel";
 import { NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-connect();
+connectMongo();
 
 export async function POST(request) {
   try {
