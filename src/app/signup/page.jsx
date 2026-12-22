@@ -41,7 +41,7 @@ export default function SignUp() {
       const response = await axios.post("/api/users/signup", user);
       if (response.data.success) {
         alert("Account created successfully");
-        router.push("/profile");
+        router.push("/login");
       }
       //
     } catch (error) {

@@ -27,10 +27,12 @@ export default function LoginPage() {
       const response = await axios.post("/api/users/login", user);
       if (response.data.success) {
         router.push("/profile");
+      } else {
+        throw new Error(response.data.message);
       }
       //
     } catch (err) {
-      console.log(err.message || "something went wrong");
+      console.log(err.response.data.message || "something went wrong");
     } finally {
       setLoading(false);
       setUser(initialUser);

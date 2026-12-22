@@ -21,6 +21,13 @@ export async function POST(request) {
       );
     }
 
+    if (!user.isVerified) {
+      return NextResponse.json(
+        { success: false, message: "Email not verified" },
+        { status: 400 },
+      );
+    }
+
     //check if password is correct
     const validPassword = await bcryptjs.compare(password, user.password);
     if (!validPassword) {

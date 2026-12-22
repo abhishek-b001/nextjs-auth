@@ -4,7 +4,8 @@ export function proxy(request) {
   const path = request.nextUrl.pathname;
 
   //   Public paths, which are accessible to everyone, before logged in
-  const isPublicPath = path == "/signup" || path == "/login";
+  const isPublicPath =
+    path == "/signup" || path == "/login" || path == "/verifyemail";
 
   // Extracting token, if its there.
   const token = request.cookies.get("token")?.value || "";
@@ -19,5 +20,12 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/", "/profile", "/profile/:id", "/login", "/signup"],
+  matcher: [
+    "/",
+    "/profile",
+    "/profile/:path*",
+    "/login",
+    "/signup",
+    "/verifyemail",
+  ],
 };
