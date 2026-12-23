@@ -107,7 +107,13 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div className="mt-6 border-t border-gray-200 pt-4 text-center">
+          <div className="flex justify-center gap-2 mt-6 border-t border-gray-200 pt-4 text-center">
+            <Link
+              href="/changepassword"
+              className="text-sm font-medium text-blue-600 hover:underline"
+            >
+              Forgot Password?
+            </Link>
             <Link
               href="/signup"
               className="text-sm font-medium text-blue-600 hover:underline"

@@ -21,14 +21,27 @@ export const sendEmail = async ({ email, emailType, userId }) => {
     }
 
     // Mail trap to send mails.
-    let transport = nodemailer.createTransport({
+    const transport = nodemailer.createTransport({
       host: "sandbox.smtp.mailtrap.io",
-      port: 2525,
+      port: 587,
+      secure: false,
       auth: {
         user: process.env.MAILTRAP_USER,
         pass: process.env.MAILTRAP_PASSWORD,
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+      dnsTimeout: 10000,
     });
+
+    await transport.verify();
+    console.log("SMTP connection successful!");
+
+    const link =
+      emailType == "VERIFY"
+        ? `${process.env.DOMAIN}/verifyemail?token=${hashedToken}`
+        : `${process.env.DOMAIN}/setpassword?token=${hashedToken}`;
 
     const mailOptions = {
       from: "test@gmail.com",
@@ -38,7 +51,8 @@ export const sendEmail = async ({ email, emailType, userId }) => {
       html: `
         <p>
             Click 
-            <a href="${process.env.DOMAIN}/verifyemail?token=${hashedToken}">
+            
+            <a href=${link}>
                 here
             </a> 
             to 
@@ -54,6 +68,7 @@ export const sendEmail = async ({ email, emailType, userId }) => {
 
     return mailResponse;
   } catch (error) {
-    console.log(error);
+    console.error("Email send failed:", error);
+    throw error;
   }
 };

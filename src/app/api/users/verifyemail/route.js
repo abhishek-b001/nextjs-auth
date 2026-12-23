@@ -1,4 +1,4 @@
-import { connectMongo } from "@/dbConfig/dbConfig";
+import { connectMongo } from "@/dbConfig/dbConfig.js";
 import User from "@/models/userModel";
 import { NextResponse } from "next/server";
 
