@@ -13,8 +13,10 @@ export function proxy(request) {
     return NextResponse.next();
   }
 
+  if (path === "/") {
+    return NextResponse.redirect(new URL("/login"));
+  }
   const isPublicPath = [
-    "/",
     "/signup",
     "/login",
     "/verifyemail",
