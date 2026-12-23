@@ -44,7 +44,7 @@ export const sendEmail = async ({ email, emailType, userId }) => {
         : `${process.env.DOMAIN}/setpassword?token=${hashedToken}`;
 
     const mailOptions = {
-      from: "test@gmail.com",
+      from: process.env.EMAIL_ID,
       to: email,
       subject:
         emailType == "VERIFY" ? "Verify your email" : "Reset your password",
@@ -64,7 +64,7 @@ export const sendEmail = async ({ email, emailType, userId }) => {
 
     const mailResponse = await transport.sendMail(mailOptions);
     console.log(mailResponse);
-    console.log("Message sent:", mailResponse.id);
+    console.log("Message sent:", mailResponse.messageId);
 
     return mailResponse;
   } catch (error) {
